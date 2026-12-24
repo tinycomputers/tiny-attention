@@ -13,7 +13,7 @@
 
   <p>
     The tiled online-softmax schedule from the FlashAttention paper, as real RTL: the N × N score matrix never leaves the chip.
-    The same RTL runs in the browser and on an ECP5 FPGA.
+    The same RTL runs in the browser and synthesizes for an ECP5 FPGA.
   </p>
 
   <p>
