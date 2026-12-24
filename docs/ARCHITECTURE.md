@@ -441,6 +441,10 @@ Checks: `pnpm test:e2e` (12 tests, including all four views at 375 px and the li
   `web/public/og.png` and the visualizer to `docs/media/visualizer.png`. The card is in the page's `og:image` meta tags.
 - **Tests.** Playwright covers every page (no console errors, status 200, the islands render, the quantizer and traffic
   demos respond) and every page at 375 px without horizontal scroll. Tables scroll inside their own box on phones.
+- **Deployment.** Vercel builds from the repository root, where there is no `package.json`, so the root `vercel.json` points
+  the install, build and output at `web/`. Without it Vercel publishes the repository's files and no page loads. It
+  names the pnpm version because Vercel's default could not read the same kind of lockfile in tiny-cpu. It sets no long-lived
+  cache on `tiny_attn.{mjs,wasm}`: their names never change, so browsers must revalidate them to pick up a new engine.
 - **Not in this phase:** FPGA numbers (Phase 10). The README and the Verification page say so.
 
 ## 15. Phase 10: FPGA synthesis (ECP5, ULX3S)
