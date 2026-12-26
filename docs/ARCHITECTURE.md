@@ -437,8 +437,9 @@ Checks: `pnpm test:e2e` (12 tests, including all four views at 375 px and the li
 - **Generated numbers.** `sim/golden/export_web_data.py` writes `web/src/lib/measured.ts`: the per-preset error (golden
   model), the recorded 1000-seed study (rows parsed from `study_results_1000seeds.txt`), and the N = 32 cycle baselines
   (from `sim/perf_baseline.json`). `pytest sim/golden` fails if any generated file is stale.
-- **Social card and screenshots.** `/og` is a 1200 × 630 card; `web/scripts/capture-assets.mjs` captures it to
-  `web/public/og.png` and the visualizer to `docs/media/visualizer.png`. The card is in the page's `og:image` meta tags.
+- **Social card and screenshots.** `web/public/og.png` is the 1280 × 640 card in the page's `og:image` meta tags, rendered
+  from `docs/media/social-card.svg` (`rsvg-convert`). `web/scripts/capture-assets.mjs` captures the visualizer to
+  `docs/media/visualizer.png`.
 - **Tests.** Playwright covers every page (no console errors, status 200, the islands render, the quantizer and traffic
   demos respond) and every page at 375 px without horizontal scroll. Tables scroll inside their own box on phones.
 - **Deployment.** Vercel builds from the repository root, where there is no `package.json`, so the root `vercel.json` points
